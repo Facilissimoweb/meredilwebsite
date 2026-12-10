@@ -4,12 +4,14 @@ import { SiteHeader } from "~/components/site-header"
 import { useRoute } from "~/lib/router"
 import { ComingSoonPage } from "~/pages/coming-soon"
 import { HomePage } from "~/pages/home"
+import { MetodoPage } from "~/pages/metodo"
 import { ServiziPage } from "~/pages/servizi"
 
 const pageTitles: Record<string, string> = {
   "/lavori": "Lavori e cantieri",
   "/chi-siamo": "Chi siamo",
   "/contatti": "Contatti e preventivi",
+  "/eccellenza-certificata": "Eccellenza Certificata e Responsabilità",
 }
 
 function App() {
@@ -24,6 +26,8 @@ function App() {
           <HomePage />
         ) : path === "/servizi" ? (
           <ServiziPage />
+        ) : path === "/eccellenza-certificata" ? (
+          <MetodoPage />
         ) : (
           <ComingSoonPage title={title ?? "Pagina non trovata"} />
         )}

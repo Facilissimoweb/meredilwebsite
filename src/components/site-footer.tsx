@@ -115,6 +115,12 @@ export function SiteFooter() {
               {item.label}
             </Link>
           ))}
+          <Link
+            href="/eccellenza-certificata"
+            className="text-sm text-muted-foreground hover:text-foreground"
+          >
+            Eccellenza Certificata e Responsabilità
+          </Link>
         </div>
 
         <div className="flex flex-col gap-3">

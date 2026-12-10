@@ -160,3 +160,62 @@ export const projects = [
       "Pavimentazione in gres antiscivolo per portico e camminamenti, con pendenze corrette.",
   },
 ]
+
+export const principles = [
+  {
+    slug: "rigore-normativo",
+    title: "Rigore normativo e sicurezza integrata",
+    intro:
+      "La conformità legale non è un peso burocratico, ma la tua garanzia contro sanzioni e imprevisti.",
+    points: [
+      {
+        label: "Sicurezza sul lavoro (D.Lgs. 81/08)",
+        text: "Gestiamo ogni cantiere con un POS (Piano Operativo di Sicurezza) specifico. Ogni lavoratore e ogni fase, dall'allestimento dei ponteggi alla posa finale, avviene in condizioni di massima sicurezza, a tutela degli operai e della tua proprietà.",
+      },
+      {
+        label: "Standard urbanistici (D.P.R. 380/01)",
+        text: "Rispettiamo il Testo Unico dell'Edilizia. Ogni modifica strutturale o estetica è conforme ai titoli abilitativi (CILA, SCIA, Permesso di Costruire), senza abusi edilizi.",
+      },
+      {
+        label: "Focus Marche e sisma",
+        text: "Operiamo in conformità alla L.R. Marche n. 22/2009 e alle direttive regionali sulla sicurezza sismica. Usiamo tecniche di consolidamento e materiali certificati per case resilienti, nel rispetto del territorio di Treia e della provincia di Macerata.",
+      },
+    ],
+  },
+  {
+    slug: "sostenibilita",
+    title: "Sostenibilità e Protocollo Cantiere Pulito",
+    intro:
+      "Un lavoro a regola d'arte si vede da come viene gestito l'ambiente di lavoro.",
+    points: [
+      {
+        label: "Tracciabilità dei rifiuti (D.Lgs. 152/06)",
+        text: "In edilizia la responsabilità dei rifiuti è solidale tra impresa e committente. Gestiamo lo smaltimento di sfridi e macerie tramite centri autorizzati e ti rilasciamo il FIR (Formulario di Identificazione dei Rifiuti). Niente discariche abusive: solo legalità ambientale.",
+      },
+      {
+        label: "Ordine e decoro",
+        text: "Applichiamo la filosofia del cantiere organizzato. Una pulizia costante riduce i rischi di infortunio e accelera le lavorazioni. Consegniamo gli ambienti finiti e igienicamente pronti, senza polveri sottili né residui chimici.",
+      },
+    ],
+  },
+  {
+    slug: "certezza-contratto",
+    title: "Certezza del contratto e rispetto dei tempi",
+    intro:
+      "La parola data è il nostro contratto più importante, ma la mettiamo per iscritto per la tua tutela.",
+    points: [
+      {
+        label: "Contratto d'appalto (Art. 1655 c.c.)",
+        text: "Ogni incarico è regolato da un contratto d'appalto trasparente. Definiamo l'oggetto del lavoro, i costi senza sorprese finali e le modalità di pagamento.",
+      },
+      {
+        label: "Pianificazione avanzata",
+        text: "Grazie all'esperienza diretta del titolare, elaboriamo un cronoprogramma reale. Coordiniamo i tempi tecnici, come la maturazione dei massetti o l'asciugatura degli intonaci, per ottimizzare la sequenza operativa.",
+      },
+      {
+        label: "Garanzia di consegna",
+        text: "Sappiamo che un giorno di ritardo può causare disagi enormi. Puntiamo alla consegna chiavi in mano entro la data pattuita, per farti pianificare trasloco o riapertura con serenità.",
+      },
+    ],
+  },
+]
