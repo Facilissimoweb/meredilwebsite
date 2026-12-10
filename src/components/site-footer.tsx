@@ -164,8 +164,17 @@ export function SiteFooter() {
           <span>
             © {new Date().getFullYear()} {site.name}. Tutti i diritti riservati.
           </span>
-          <span>
-            {site.owner} · {site.vat}
+          <span className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+            <span>
+              {site.owner} · {site.vat}
+            </span>
+            <span aria-hidden="true">·</span>
+            <Link
+              href="/privacy"
+              className="underline-offset-4 hover:text-brand-ink-foreground hover:underline"
+            >
+              Privacy e cookie
+            </Link>
           </span>
         </div>
       </div>

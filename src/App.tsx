@@ -1,3 +1,4 @@
+import { CookieBanner } from "~/components/cookie-banner"
 import { MobileCtaBar } from "~/components/mobile-cta-bar"
 import { SiteFooter } from "~/components/site-footer"
 import { SiteHeader } from "~/components/site-header"
@@ -5,6 +6,7 @@ import { useRoute } from "~/lib/router"
 import { ComingSoonPage } from "~/pages/coming-soon"
 import { HomePage } from "~/pages/home"
 import { MetodoPage } from "~/pages/metodo"
+import { PrivacyPage } from "~/pages/privacy"
 import { ServiziPage } from "~/pages/servizi"
 
 const pageTitles: Record<string, string> = {
@@ -12,6 +14,7 @@ const pageTitles: Record<string, string> = {
   "/chi-siamo": "Chi siamo",
   "/contatti": "Contatti e preventivi",
   "/eccellenza-certificata": "Eccellenza Certificata e Responsabilità",
+  "/privacy": "Privacy e cookie policy",
 }
 
 function App() {
@@ -28,12 +31,15 @@ function App() {
           <ServiziPage />
         ) : path === "/eccellenza-certificata" ? (
           <MetodoPage />
+        ) : path === "/privacy" ? (
+          <PrivacyPage />
         ) : (
           <ComingSoonPage title={title ?? "Pagina non trovata"} />
         )}
       </main>
       <SiteFooter />
       <MobileCtaBar />
+      <CookieBanner />
     </div>
   )
 }

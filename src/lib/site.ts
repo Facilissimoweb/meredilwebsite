@@ -14,8 +14,8 @@ export const site = {
   whatsappAltLabel: "366 315 4592",
   whatsappAltHref:
     "https://wa.me/393663154592?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20un%20cantiere.",
-  email: "info@meredil.it",
-  emailHref: "mailto:info@meredil.it",
+  email: "info@meredil.com",
+  emailHref: "mailto:info@meredil.com",
   area: "Treia, Marche, Italia",
   vat: "P.IVA 02151460439",
   owner: "Il titolare",
