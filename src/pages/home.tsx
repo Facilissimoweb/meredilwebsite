@@ -10,6 +10,12 @@ import {
 } from "lucide-react"
 import { cn } from "cn"
 import { LogoWatermark, RoofDivider, TileGrid } from "~/components/brand"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "~/components/ui/accordion"
 import { Badge } from "~/components/ui/badge"
 import {
   Card,
@@ -29,6 +35,150 @@ const promises = [
   "Preventivo scritto e dettagliato",
   "Un solo referente in cantiere",
   "Materiali scelti insieme",
+]
+
+const faqs = [
+  {
+    question: "Fate anche piccoli interventi?",
+    answer: (
+      <>
+        <p>Sì. Non serve una ristrutturazione intera per lavorare con noi.</p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            <strong className="font-semibold text-foreground">Muratura</strong>: crepe,
+            intonaci scrostati, fughe e piastrelle rotte.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">Cartongesso</strong>:
+            controsoffitti, pareti divisorie, nicchie, tinteggiatura.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">Esterni</strong>: infiltrazioni
+            su balconi e terrazzi, frontalini, grondaie.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">Bagno e cucina</strong>: sanitari,
+            box doccia, sigillature, posa sopra il vecchio pavimento.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">Montaggi</strong>: porte e
+            controtelai, fissaggi pesanti, isolamento interno.
+          </li>
+        </ul>
+        <p>
+          Anche per un lavoro piccolo facciamo il sopralluogo e ti diamo un{" "}
+          <strong className="font-semibold text-foreground">preventivo scritto</strong>.
+        </p>
+      </>
+    ),
+  },
+  {
+    question: "Il sopralluogo è davvero gratuito?",
+    answer: (
+      <>
+        <p>
+          Sì. Il primo sopralluogo non ha costi e non ti obbliga a niente.
+        </p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            <strong className="font-semibold text-foreground">Guardiamo il posto di persona</strong>
+            , misuriamo e capiamo cosa serve davvero.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">Rispondiamo entro 24 ore</strong>{" "}
+            dalla tua richiesta.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">Non insistere non serve</strong>:
+            se non possiamo aiutarti, te lo diciamo subito.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    question: "Come funziona il preventivo?",
+    answer: (
+      <>
+        <p>
+          Il preventivo è sempre scritto e dettagliato. Lo ricevi dopo il sopralluogo.
+        </p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            <strong className="font-semibold text-foreground">Voci chiare</strong>: ogni
+            lavorazione ha il suo prezzo.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">Materiali indicati</strong> e
+            scelti insieme a te.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">Tempi definiti</strong> e{" "}
+            <strong className="font-semibold text-foreground">nessun costo nascosto</strong>.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    question: "In quali zone lavorate?",
+    answer: (
+      <>
+        <p>
+          La nostra base è {site.area}. Lavoriamo in tutta la provincia e nelle zone vicine.
+        </p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            <strong className="font-semibold text-foreground">Treia e dintorni</strong> per
+            interventi piccoli e urgenti.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">Provincia di Macerata</strong> per
+            cantieri di posa e restauro.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">Marche</strong> per nuove
+            costruzioni e ristrutturazioni complete.
+          </li>
+        </ul>
+        <p>
+          Se sei fuori zona, scrivici lo stesso: valutiamo il lavoro e ti diciamo se{" "}
+          <strong className="font-semibold text-foreground">possiamo venire a vedere</strong>.
+        </p>
+      </>
+    ),
+  },
+  {
+    question: "Quanto dura un cantiere?",
+    answer: (
+      <>
+        <p>
+          Dipende dal lavoro, ma i tempi sono scritti nel preventivo e li rispettiamo.
+        </p>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            <strong className="font-semibold text-foreground">Piccoli interventi</strong>: da
+            poche ore a qualche giorno.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">Bagno o singolo locale</strong>:{" "}
+            di solito una o due settimane.
+          </li>
+          <li>
+            <strong className="font-semibold text-foreground">Ristrutturazione completa</strong>:
+            settimane o mesi, con un cronoprogramma chiaro.
+          </li>
+        </ul>
+        <p>
+          Consideriamo anche i tempi tecnici, come{" "}
+          <strong className="font-semibold text-foreground">
+            l'asciugatura degli intonaci e dei massetti
+          </strong>
+          . Meglio aspettare un giorno che rifare il lavoro.
+        </p>
+      </>
+    ),
+  },
 ]
 
 export function HomePage() {
@@ -319,6 +469,56 @@ export function HomePage() {
           <span>{site.vat}</span>
         </div>
       </div>
+
+      {/* FAQ */}
+      <section className="border-t border-border/60 bg-secondary/30">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:px-8 lg:py-20">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+              Domande frequenti
+            </p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+              Le risposte che cerchi.
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Se non trovi la tua domanda,{" "}
+              <strong className="font-semibold text-foreground">chiamaci o scrivici</strong>: la
+              risposta te la diamo noi.
+            </p>
+            <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+              <a
+                href={site.phoneHref}
+                className={cn(buttonVariants({ variant: "outline" }), "h-10 px-4")}
+              >
+                <Phone aria-hidden="true" />
+                {site.phoneLabel}
+              </a>
+              <a
+                href={site.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(buttonVariants({ variant: "outline" }), "h-10 px-4")}
+              >
+                <MessageCircle aria-hidden="true" />
+                WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <Accordion className="gap-1">
+            {faqs.map((faq) => (
+              <AccordionItem key={faq.question} className="rounded-lg bg-background px-4">
+                <AccordionTrigger className="py-4 text-base">
+                  {faq.question}
+                </AccordionTrigger>
+                <AccordionContent className="text-sm text-muted-foreground">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
     </>
   )
 }
