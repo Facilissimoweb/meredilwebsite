@@ -1,6 +1,6 @@
 import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react"
 import { cn } from "cn"
-import { RoofDivider, TileGrid } from "~/components/brand"
+import { LogoWatermark, RoofDivider, TileGrid } from "~/components/brand"
 import { Logo } from "~/components/logo"
 import { buttonVariants } from "~/components/ui/button"
 import { Link } from "~/lib/router"
@@ -18,6 +18,7 @@ export function SiteFooter() {
             className="pointer-events-none absolute -top-16 -right-12 size-48 rounded-full bg-brand-ink-foreground/10 blur-3xl"
           />
           <TileGrid className="text-brand-ink-foreground/10" />
+          <LogoWatermark className="-bottom-6 right-3 h-24 sm:h-28" />
           <RoofDivider className="relative -mt-1 mb-2 text-brand-ink-foreground/25" />
           <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-lg">

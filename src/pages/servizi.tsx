@@ -18,7 +18,7 @@ export function ServiziPage() {
       <section>
         <div className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:px-6 lg:px-8 lg:pt-16">
           <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
-            Servizi
+            Servizi Meredil
           </p>
           <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-balance sm:text-5xl">
             Cosa facciamo, nel dettaglio.

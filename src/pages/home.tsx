@@ -9,7 +9,7 @@ import {
   Phone,
 } from "lucide-react"
 import { cn } from "cn"
-import { RoofDivider, TileGrid } from "~/components/brand"
+import { LogoWatermark, RoofDivider, TileGrid } from "~/components/brand"
 import { Badge } from "~/components/ui/badge"
 import {
   Card,
@@ -163,7 +163,7 @@ export function HomePage() {
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
               <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
-                Come lavoriamo
+                Il metodo Meredil
               </p>
               <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                 Prima capiamo, poi costruiamo.
@@ -200,7 +200,7 @@ export function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-xl">
             <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
-              Cantieri
+              Cantiere Meredil
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               Ultimi lavori.
@@ -250,6 +250,7 @@ export function HomePage() {
             className="pointer-events-none absolute -top-24 -right-20 size-64 rounded-full bg-primary-foreground/10 blur-3xl"
           />
           <TileGrid className="text-primary-foreground/10" />
+          <LogoWatermark className="-bottom-8 right-2 h-28 sm:h-36" />
           <RoofDivider className="relative -mt-2 mb-4 text-primary-foreground/30" />
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
@@ -285,6 +286,29 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Timbro */}
+      <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-dashed border-primary/30 bg-primary/[0.03] px-4 py-3 text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase">
+          <img
+            src="/images/logo-meredil-mark.png"
+            alt=""
+            className="h-7 w-auto"
+            loading="lazy"
+          />
+          <span className="font-semibold text-foreground">
+            Impresa edile Meredil
+          </span>
+          <span aria-hidden="true" className="text-border">
+            |
+          </span>
+          <span>{site.area}</span>
+          <span aria-hidden="true" className="text-border">
+            |
+          </span>
+          <span>{site.vat}</span>
+        </div>
+      </div>
     </>
   )
 }

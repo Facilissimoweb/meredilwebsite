@@ -56,3 +56,21 @@ export function TileGrid({ className }: { className?: string }) {
     </svg>
   )
 }
+
+/**
+ * The logo mark as a very light watermark. White silhouette on dark panels.
+ * Put it inside a `relative overflow-hidden` container.
+ */
+export function LogoWatermark({ className }: { className?: string }) {
+  return (
+    <img
+      src="/images/logo-meredil-mark.png"
+      alt=""
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute w-auto select-none opacity-[0.09] [filter:brightness(0)_invert(1)]",
+        className
+      )}
+    />
+  )
+}
