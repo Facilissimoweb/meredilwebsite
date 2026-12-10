@@ -15,6 +15,9 @@ dist-ssr
 # Screenshots used for local review
 shots
 
+# Original logo source (derived assets live in public/)
+Meredil logo originale.png
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

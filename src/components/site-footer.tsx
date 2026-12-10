@@ -58,7 +58,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-4 pt-8 pb-10 sm:px-6 lg:px-8">
         {/* Brand */}
         <div className="flex flex-col gap-3 border-b border-border/70 pb-6 sm:flex-row sm:items-center sm:justify-between">
-          <Logo />
+          <Logo variant="full" />
           <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
             <MapPin aria-hidden="true" className="size-4" />
             Impresa edile · {site.area}

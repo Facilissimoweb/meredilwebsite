@@ -37,6 +37,12 @@ export function HomePage() {
       <section className="border-b border-border/60">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-12 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:pt-16 lg:pb-20">
           <div>
+            <img
+              src="/images/logo-meredil-mark.png"
+              alt=""
+              className="mb-5 h-16 w-auto sm:h-20"
+              loading="eager"
+            />
             <Badge variant="outline" className="gap-2 border-primary/30 bg-primary/5 text-primary">
               <MapPin aria-hidden="true" className="size-3" />
               Impresa edile · {site.area}

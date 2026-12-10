@@ -1,6 +1,29 @@
 import { Link } from "~/lib/router"
 
-export function Logo({ onNavigate }: { onNavigate?: () => void }) {
+export function Logo({
+  onNavigate,
+  variant = "compact",
+}: {
+  onNavigate?: () => void
+  variant?: "compact" | "full"
+}) {
+  if (variant === "full") {
+    return (
+      <Link
+        href="/"
+        onNavigate={onNavigate}
+        className="inline-flex"
+        aria-label="Meredil, vai alla home"
+      >
+        <img
+          src="/images/logo-meredil.png"
+          alt="Meredil, impresa edile"
+          className="h-24 w-auto"
+        />
+      </Link>
+    )
+  }
+
   return (
     <Link
       href="/"
@@ -8,9 +31,11 @@ export function Logo({ onNavigate }: { onNavigate?: () => void }) {
       className="flex items-center gap-2.5"
       aria-label="Meredil, vai alla home"
     >
-      <span className="flex size-9 items-center justify-center rounded-md bg-primary text-sm font-semibold tracking-tight text-primary-foreground">
-        ME
-      </span>
+      <img
+        src="/images/logo-meredil-mark.png"
+        alt=""
+        className="h-11 w-auto"
+      />
       <span className="flex flex-col leading-none">
         <span className="font-heading text-lg font-semibold tracking-[0.12em]">
           MEREDIL
