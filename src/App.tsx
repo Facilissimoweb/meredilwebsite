@@ -1,3 +1,4 @@
+import { ChatWidget } from "~/components/chat-widget"
 import { CookieBanner } from "~/components/cookie-banner"
 import { MobileCtaBar } from "~/components/mobile-cta-bar"
 import { SiteFooter } from "~/components/site-footer"
@@ -39,6 +40,7 @@ function App() {
       </main>
       <SiteFooter />
       <MobileCtaBar />
+      <ChatWidget />
       <CookieBanner />
     </div>
   )

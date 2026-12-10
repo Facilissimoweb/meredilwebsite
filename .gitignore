@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Chiavi locali (GROQ_API_KEY per la chat)
+.env
+.env.*
+!.env.example
+
 # Screenshots used for local review
 shots
 
