@@ -1,17 +1,24 @@
-// Dati segnaposto: sostituisci telefono, email e zona con quelli reali di Meredil.
+// Dati reali dell'attività Meredil.
 export const site = {
   name: "Meredil",
   tagline: "Edilizia, posa, restauro e costruzioni",
   shortPitch:
     "Pavimenti, rivestimenti, restauro di vecchi edifici e nuove costruzioni. Un solo referente, dal sopralluogo alla consegna.",
-  phoneLabel: "333 000 0000",
-  phoneHref: "tel:+393330000000",
+  // Numero unico per le chiamate.
+  phoneLabel: "320 660 7333",
+  phoneHref: "tel:+393206607333",
+  // WhatsApp attivo su entrambi i numeri.
+  whatsappLabel: "320 660 7333",
   whatsappHref:
-    "https://wa.me/393330000000?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20un%20cantiere.",
+    "https://wa.me/393206607333?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20un%20cantiere.",
+  whatsappAltLabel: "366 315 4592",
+  whatsappAltHref:
+    "https://wa.me/393663154592?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20un%20cantiere.",
   email: "info@meredil.it",
   emailHref: "mailto:info@meredil.it",
-  area: "Bologna e provincia",
-  vat: "P.IVA 00000000000",
+  area: "Treia, Marche, Italia",
+  vat: "P.IVA 02151460439",
+  owner: "Il titolare",
 }
 
 export const nav = [

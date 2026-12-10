@@ -42,7 +42,7 @@ export function HomePage() {
               Impresa edile · {site.area}
             </Badge>
 
-            <h1 className="mt-5 text-4xl leading-[1.05] font-medium tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
               Edilizia, posa,
               <br className="hidden sm:block" /> restauro e costruzioni.
             </h1>
@@ -77,10 +77,10 @@ export function HomePage() {
             <img
               src="/images/hero-restauro.jpg"
               alt="Facciata in sasso di una casa di campagna recuperata, con muratore al lavoro"
-              className="aspect-[4/3] w-full rounded-2xl object-cover ring-1 ring-foreground/10"
+              className="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl shadow-foreground/10 ring-1 ring-foreground/10"
               loading="eager"
             />
-            <div className="absolute bottom-3 left-3 rounded-lg bg-background/95 px-3 py-2 text-xs shadow-sm ring-1 ring-foreground/10 backdrop-blur">
+            <div className="absolute bottom-3 left-3 rounded-lg bg-background/95 px-3 py-2 text-xs shadow-lg ring-1 ring-foreground/10 backdrop-blur">
               <span className="block font-medium">Cantiere concluso</span>
               <span className="text-muted-foreground">
                 Recupero facciata · Appennino bolognese
@@ -108,12 +108,15 @@ export function HomePage() {
           <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
             Cosa facciamo
           </p>
-          <h2 className="mt-2 text-3xl font-medium tracking-tight text-balance sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             Tre aree, un unico modo di lavorare.
           </h2>
           <p className="mt-3 text-muted-foreground">
-            Dalla posa di un pavimento al recupero di un casolare. Seguiamo il lavoro
-            dall'inizio alla fine, con la stessa cura.
+            Dalla posa di un pavimento al recupero di un casolare.{" "}
+            <strong className="font-semibold text-foreground">
+              Seguiamo il lavoro dall'inizio alla fine
+            </strong>
+            , con la stessa cura.
           </p>
         </div>
 
@@ -121,7 +124,7 @@ export function HomePage() {
           {services.map((service, index) => {
             const Icon = serviceIcons[index]
             return (
-              <Card key={service.slug} className="ring-border">
+              <Card key={service.slug} className="ring-border shadow-sm">
                 <CardHeader>
                   <span className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
                     <Icon aria-hidden="true" className="size-5" />
@@ -152,12 +155,14 @@ export function HomePage() {
               <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
                 Come lavoriamo
               </p>
-              <h2 className="mt-2 text-3xl font-medium tracking-tight text-balance sm:text-4xl">
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                 Prima capiamo, poi costruiamo.
               </h2>
               <p className="mt-3 text-muted-foreground">
-                Un preventivo chiaro vale più di cento promesse. Per questo ogni
-                cantiere parte da un sopralluogo vero.
+                <strong className="font-semibold text-foreground">
+                  Un preventivo chiaro vale più di cento promesse.
+                </strong>{" "}
+                Per questo ogni cantiere parte da un sopralluogo vero.
               </p>
             </div>
 
@@ -187,7 +192,7 @@ export function HomePage() {
             <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
               Cantieri
             </p>
-            <h2 className="mt-2 text-3xl font-medium tracking-tight text-balance sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               Ultimi lavori.
             </h2>
           </div>
@@ -229,15 +234,22 @@ export function HomePage() {
 
       {/* CTA finale */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl bg-primary px-6 py-10 text-primary-foreground sm:px-10 sm:py-12">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative overflow-hidden rounded-2xl bg-primary px-6 py-10 text-primary-foreground shadow-xl shadow-primary/20 sm:px-10 sm:py-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-20 size-64 rounded-full bg-primary-foreground/10 blur-3xl"
+          />
+          <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
-              <h2 className="text-2xl font-medium tracking-tight text-balance sm:text-3xl">
+              <h2 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
                 Hai un cantiere da aprire?
               </h2>
               <p className="mt-2 text-sm text-primary-foreground/80 sm:text-base">
-                Raccontaci cosa devi fare. Ti diciamo se possiamo aiutarti e quanto
-                costa, senza giri di parole.
+                Raccontaci cosa devi fare.{" "}
+                <strong className="font-semibold text-primary-foreground">
+                  Ti diciamo se possiamo aiutarti e quanto costa
+                </strong>
+                , senza giri di parole.
               </p>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">

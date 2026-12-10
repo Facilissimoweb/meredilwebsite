@@ -19,13 +19,15 @@ export function ServiziPage() {
           <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
             Servizi
           </p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-medium tracking-tight text-balance sm:text-5xl">
+          <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-balance sm:text-5xl">
             Cosa facciamo, nel dettaglio.
           </h1>
           <p className="mt-4 max-w-2xl text-muted-foreground sm:text-lg">
-            Tre aree di lavoro, dai pavimenti alle nuove costruzioni. Scegli
-            l'area che ti interessa per vedere materiali, lavorazioni e come
-            operiamo.
+            Tre aree di lavoro, dai pavimenti alle nuove costruzioni.{" "}
+            <strong className="font-semibold text-foreground">
+              Scegli l'area che ti interessa
+            </strong>{" "}
+            per vedere materiali, lavorazioni e come operiamo.
           </p>
         </div>
       </section>
@@ -58,7 +60,7 @@ export function ServiziPage() {
                   <Badge variant="outline" className="border-primary/30 bg-primary/5 text-primary">
                     Area 0{index + 1}
                   </Badge>
-                  <h2 className="mt-4 text-3xl font-medium tracking-tight text-balance sm:text-4xl">
+                  <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                     {service.title}
                   </h2>
                   <p className="mt-2 text-lg text-primary">{service.subtitle}</p>
@@ -108,7 +110,7 @@ export function ServiziPage() {
                 <img
                   src={service.image}
                   alt={service.imageAlt}
-                  className="aspect-[4/3] w-full rounded-xl object-cover ring-1 ring-foreground/10"
+                  className="aspect-[4/3] w-full rounded-xl object-cover shadow-xl shadow-foreground/10 ring-1 ring-foreground/10"
                   loading="lazy"
                 />
               </div>
@@ -119,7 +121,7 @@ export function ServiziPage() {
 
       <section className="border-y border-border/60 bg-secondary/30">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-medium tracking-tight sm:text-3xl">
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Ogni lavoro parte da qui.
           </h2>
           <ol className="mt-6 grid gap-6 sm:grid-cols-3">
@@ -139,13 +141,20 @@ export function ServiziPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-primary px-6 py-8 text-primary-foreground sm:flex-row sm:items-center sm:px-10">
-          <div>
-            <h2 className="text-xl font-medium text-balance sm:text-2xl">
+        <div className="relative flex flex-col items-start justify-between gap-4 overflow-hidden rounded-2xl bg-primary px-6 py-8 text-primary-foreground shadow-xl shadow-primary/20 sm:flex-row sm:items-center sm:px-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -right-16 size-56 rounded-full bg-primary-foreground/10 blur-3xl"
+          />
+          <div className="relative">
+            <h2 className="text-xl font-semibold text-balance sm:text-2xl">
               Non sai in quale area rientra il tuo lavoro?
             </h2>
             <p className="mt-1 text-sm text-primary-foreground/80">
-              Descrivicelo. Ti diciamo noi come procedere.
+              Descrivicelo.{" "}
+              <strong className="font-semibold text-primary-foreground">
+                Ti diciamo noi come procedere.
+              </strong>
             </p>
           </div>
           <Link
