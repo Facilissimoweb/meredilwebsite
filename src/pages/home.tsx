@@ -35,8 +35,13 @@ export function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section>
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-12 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:pt-16 lg:pb-20">
+      <section className="relative isolate overflow-hidden">
+        {/* Marchio del logo in grande, in sabbia: al centro e in basso (desktop) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 mx-auto hidden aspect-[360/229] w-[min(960px,86vw)] translate-y-[44%] bg-[#f0e2d2] lg:block [mask-image:url('/images/logo-meredil-mark.png')] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] [-webkit-mask-image:url('/images/logo-meredil-mark.png')] [-webkit-mask-position:center] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:contain]"
+        />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-12 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:pt-16 lg:pb-20">
           <div>
             <img
               src="/images/logo-meredil-mark.png"
@@ -81,6 +86,11 @@ export function HomePage() {
           </div>
 
           <div className="relative">
+            {/* Marchio del logo in sabbia: sopra la foto, sul cellulare */}
+            <div
+              aria-hidden="true"
+              className="mx-auto mb-7 aspect-[360/229] w-[60%] max-w-[230px] bg-[#ecd9c6] lg:hidden [mask-image:url('/images/logo-meredil-mark.png')] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] [-webkit-mask-image:url('/images/logo-meredil-mark.png')] [-webkit-mask-position:center] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:contain]"
+            />
             <img
               src="/images/hero-restauro.jpg"
               alt="Facciata in sasso di una casa di campagna recuperata, con muratore al lavoro"
