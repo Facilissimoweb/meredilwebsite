@@ -146,6 +146,15 @@ export function SiteFooter() {
               >
                 Eccellenza Certificata e Responsabilità
               </Link>
+              <Link
+                href="/proposta"
+                className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80"
+              >
+                Proposta di vendita
+                <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[0.65rem] font-semibold tracking-wide text-primary uppercase">
+                  bozza
+                </span>
+              </Link>
             </nav>
           </div>
 
