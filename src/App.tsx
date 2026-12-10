@@ -8,10 +8,12 @@ import { ComingSoonPage } from "~/pages/coming-soon"
 import { HomePage } from "~/pages/home"
 import { MetodoPage } from "~/pages/metodo"
 import { PrivacyPage } from "~/pages/privacy"
+import { PropostaPage } from "~/pages/proposta"
 import { ServiziPage } from "~/pages/servizi"
 
 const pageTitles: Record<string, string> = {
   "/lavori": "Lavori e cantieri",
+  "/proposta": "Proposta di vendita — sito web Meredil",
   "/chi-siamo": "Chi siamo",
   "/contatti": "Contatti e preventivi",
   "/eccellenza-certificata": "Eccellenza Certificata e Responsabilità",
@@ -34,6 +36,8 @@ function App() {
           <MetodoPage />
         ) : path === "/privacy" ? (
           <PrivacyPage />
+        ) : path === "/proposta" ? (
+          <PropostaPage />
         ) : (
           <ComingSoonPage title={title ?? "Pagina non trovata"} />
         )}
