@@ -7,9 +7,9 @@ import { nav, site } from "~/lib/site"
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-border/80 bg-secondary/40">
+    <footer className="mt-16 border-t border-border/80 bg-secondary/40 md:mt-20">
       {/* CTA */}
-      <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-xl bg-primary px-5 py-6 text-primary-foreground shadow-xl shadow-primary/20 sm:px-8">
           <div
             aria-hidden="true"
@@ -55,93 +55,107 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
-        <div className="flex flex-col gap-4">
+      <div className="mx-auto max-w-6xl px-4 pt-8 pb-10 sm:px-6 lg:px-8">
+        {/* Brand */}
+        <div className="flex flex-col gap-3 border-b border-border/70 pb-6 sm:flex-row sm:items-center sm:justify-between">
           <Logo />
-          <p className="max-w-xs text-sm text-muted-foreground">{site.shortPitch}</p>
-          <p className="text-sm text-muted-foreground">
-            Operiamo a {site.area}.
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-3">
-          <h2 className="text-sm font-semibold tracking-wide uppercase">Contatti</h2>
-          <a
-            href={site.phoneHref}
-            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-          >
-            <Phone aria-hidden="true" className="size-4" />
-            {site.phoneLabel}
-          </a>
-          <a
-            href={site.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-          >
-            <MessageCircle aria-hidden="true" className="size-4" />
-            WhatsApp {site.whatsappLabel}
-          </a>
-          <a
-            href={site.whatsappAltHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-          >
-            <MessageCircle aria-hidden="true" className="size-4" />
-            WhatsApp {site.whatsappAltLabel}
-          </a>
-          <a
-            href={site.emailHref}
-            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-          >
-            <Mail aria-hidden="true" className="size-4" />
-            {site.email}
-          </a>
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
+          <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
             <MapPin aria-hidden="true" className="size-4" />
-            {site.area}
+            Impresa edile · {site.area}
           </p>
         </div>
 
-        <div className="flex flex-col gap-3">
-          <h2 className="text-sm font-semibold tracking-wide uppercase">Pagine</h2>
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm text-muted-foreground hover:text-foreground"
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link
-            href="/eccellenza-certificata"
-            className="text-sm text-muted-foreground hover:text-foreground"
-          >
-            Eccellenza Certificata e Responsabilità
-          </Link>
-        </div>
+        <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-3 lg:gap-x-10">
+          {/* Contatti */}
+          <div className="col-span-2 flex flex-col gap-3 lg:col-span-1">
+            <h2 className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+              Contatti
+            </h2>
+            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+              <a
+                href={site.phoneHref}
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+              >
+                <Phone aria-hidden="true" className="size-4 shrink-0" />
+                {site.phoneLabel}
+              </a>
+              <a
+                href={site.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+              >
+                <MessageCircle aria-hidden="true" className="size-4 shrink-0" />
+                WhatsApp {site.whatsappLabel}
+              </a>
+              <a
+                href={site.whatsappAltHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+              >
+                <MessageCircle aria-hidden="true" className="size-4 shrink-0" />
+                WhatsApp {site.whatsappAltLabel}
+              </a>
+              <a
+                href={site.emailHref}
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+              >
+                <Mail aria-hidden="true" className="size-4 shrink-0" />
+                {site.email}
+              </a>
+            </div>
+          </div>
 
-        <div className="flex flex-col gap-3">
-          <h2 className="text-sm font-semibold tracking-wide uppercase">
-            Dati attività
-          </h2>
-          <dl className="flex flex-col overflow-hidden rounded-xl border border-border/80 bg-card/80 text-sm shadow-sm">
-            <div className="flex items-center justify-between gap-3 px-4 py-3">
-              <dt className="text-muted-foreground">Attività</dt>
-              <dd className="font-medium">Impresa edile</dd>
-            </div>
-            <div className="flex items-center justify-between gap-3 border-t border-border/70 px-4 py-3">
-              <dt className="text-muted-foreground">Sede</dt>
-              <dd className="text-right font-medium">{site.area}</dd>
-            </div>
-          </dl>
+          {/* Pagine */}
+          <div className="flex flex-col gap-3">
+            <h2 className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+              Pagine
+            </h2>
+            <nav className="flex flex-col gap-2.5" aria-label="Pagine del sito">
+              {nav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link
+                href="/eccellenza-certificata"
+                className="text-sm text-muted-foreground hover:text-foreground"
+              >
+                Eccellenza Certificata e Responsabilità
+              </Link>
+            </nav>
+          </div>
+
+          {/* Dati attività */}
+          <div className="flex flex-col gap-3">
+            <h2 className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+              Dati attività
+            </h2>
+            <dl className="flex flex-col gap-3">
+              <div>
+                <dt className="text-xs tracking-wide text-muted-foreground uppercase">
+                  Attività
+                </dt>
+                <dd className="text-sm font-medium">Impresa edile</dd>
+              </div>
+              <div>
+                <dt className="text-xs tracking-wide text-muted-foreground uppercase">
+                  Sede
+                </dt>
+                <dd className="text-sm font-medium">{site.area}</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-border/80">
-        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div className="border-t border-border/80 bg-background/40">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-1 px-4 py-5 text-center text-xs text-muted-foreground sm:flex-row sm:justify-between sm:px-6 sm:text-left lg:px-8">
           <span>
             © {new Date().getFullYear()} {site.name}. Tutti i diritti riservati.
           </span>
