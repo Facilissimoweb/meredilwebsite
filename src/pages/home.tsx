@@ -9,6 +9,7 @@ import {
   Phone,
 } from "lucide-react"
 import { cn } from "cn"
+import { RoofDivider, TileGrid } from "~/components/brand"
 import { Badge } from "~/components/ui/badge"
 import {
   Card,
@@ -34,7 +35,7 @@ export function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-border/60">
+      <section>
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-12 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:pt-16 lg:pb-20">
           <div>
             <img
@@ -96,9 +97,12 @@ export function HomePage() {
         </div>
       </section>
 
+      <RoofDivider className="text-primary/30" />
+
       {/* Promesse */}
-      <section className="border-b border-border/60 bg-secondary/30">
-        <ul className="mx-auto grid max-w-6xl gap-3 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <section className="relative overflow-hidden border-b border-border/60 bg-secondary/30">
+        <TileGrid className="text-primary/[0.07]" />
+        <ul className="relative mx-auto grid max-w-6xl gap-3 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
           {promises.map((item) => (
             <li key={item} className="flex items-center gap-2 text-sm">
               <Check aria-hidden="true" className="size-4 shrink-0 text-primary" />
@@ -245,6 +249,8 @@ export function HomePage() {
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 -right-20 size-64 rounded-full bg-primary-foreground/10 blur-3xl"
           />
+          <TileGrid className="text-primary-foreground/10" />
+          <RoofDivider className="relative -mt-2 mb-4 text-primary-foreground/30" />
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
               <h2 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">

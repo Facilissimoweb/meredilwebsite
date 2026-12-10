@@ -1,5 +1,6 @@
 import { ArrowRight, Check, Phone } from "lucide-react"
 import { cn } from "cn"
+import { RoofDivider } from "~/components/brand"
 import { Badge } from "~/components/ui/badge"
 import { buttonVariants } from "~/components/ui/button"
 import {
@@ -14,7 +15,7 @@ import { services, site, steps } from "~/lib/site"
 export function ServiziPage() {
   return (
     <>
-      <section className="border-b border-border/60">
+      <section>
         <div className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:px-6 lg:px-8 lg:pt-16">
           <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
             Servizi
@@ -31,6 +32,8 @@ export function ServiziPage() {
           </p>
         </div>
       </section>
+
+      <RoofDivider className="text-primary/30" />
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <Tabs defaultValue={services[0].slug}>

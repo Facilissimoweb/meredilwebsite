@@ -2,12 +2,18 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
+@import "@fontsource-variable/outfit";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: var(--font-sans);
+  --font-heading: "Outfit Variable", var(--font-sans);
   --font-sans: "Geist Variable", sans-serif;
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-ink-foreground: var(--brand-ink-foreground);
+  --color-brand-sand: var(--brand-sand);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,40 +54,47 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Meredil identity: warm ivory, warm ink, terracotta accents. */
+/* Meredil identity, taken from the logo file:
+   ink brown #372A24, terracotta #9B5335, deep terracotta #82442B, warm ivory. */
 :root {
-  --background: oklch(0.979 0.004 90);
-  --foreground: oklch(0.265 0.014 40);
-  --card: oklch(0.997 0.002 90);
-  --card-foreground: oklch(0.265 0.014 40);
-  --popover: oklch(0.997 0.002 90);
-  --popover-foreground: oklch(0.265 0.014 40);
-  --primary: oklch(0.555 0.115 45);
-  --primary-foreground: oklch(0.985 0.006 90);
-  --secondary: oklch(0.94 0.012 80);
-  --secondary-foreground: oklch(0.3 0.02 45);
-  --muted: oklch(0.955 0.008 85);
-  --muted-foreground: oklch(0.47 0.018 45);
-  --accent: oklch(0.94 0.025 60);
-  --accent-foreground: oklch(0.32 0.04 45);
+  --brand: #9b5335;
+  --brand-deep: #82442b;
+  --brand-ink: #372a24;
+  --brand-ink-foreground: #f7efe6;
+  --brand-sand: #f0e5da;
+
+  --background: #fbf7f2;
+  --foreground: #2b211c;
+  --card: #fffcf8;
+  --card-foreground: #2b211c;
+  --popover: #fffcf8;
+  --popover-foreground: #2b211c;
+  --primary: #9b5335;
+  --primary-foreground: #fdf9f4;
+  --secondary: #f0e5da;
+  --secondary-foreground: #3b2a22;
+  --muted: #f3ebe2;
+  --muted-foreground: #6f5a4e;
+  --accent: #f2e0d2;
+  --accent-foreground: #4a2e1f;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0.01 80);
-  --input: oklch(0.89 0.012 80);
-  --ring: oklch(0.6 0.09 45);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --border: #e6d8ca;
+  --input: #e1d2c3;
+  --ring: #9b5335;
+  --chart-1: #9b5335;
+  --chart-2: #82442b;
+  --chart-3: #372a24;
+  --chart-4: #c07a55;
+  --chart-5: #e6d8ca;
   --radius: 0.75rem;
-  --sidebar: oklch(0.965 0.006 85);
-  --sidebar-foreground: oklch(0.265 0.014 40);
-  --sidebar-primary: oklch(0.555 0.115 45);
-  --sidebar-primary-foreground: oklch(0.985 0.006 90);
-  --sidebar-accent: oklch(0.94 0.025 60);
-  --sidebar-accent-foreground: oklch(0.32 0.04 45);
-  --sidebar-border: oklch(0.9 0.01 80);
-  --sidebar-ring: oklch(0.6 0.09 45);
+  --sidebar: #f7f1e9;
+  --sidebar-foreground: #2b211c;
+  --sidebar-primary: #9b5335;
+  --sidebar-primary-foreground: #fdf9f4;
+  --sidebar-accent: #f2e0d2;
+  --sidebar-accent-foreground: #4a2e1f;
+  --sidebar-border: #e6d8ca;
+  --sidebar-ring: #9b5335;
 }
 
 @layer base {

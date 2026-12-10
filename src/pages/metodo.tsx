@@ -1,5 +1,6 @@
 import { ArrowRight, ShieldCheck } from "lucide-react"
 import { cn } from "cn"
+import { RoofDivider } from "~/components/brand"
 import { Badge } from "~/components/ui/badge"
 import { buttonVariants } from "~/components/ui/button"
 import { Link } from "~/lib/router"
@@ -8,7 +9,7 @@ import { principles, site } from "~/lib/site"
 export function MetodoPage() {
   return (
     <>
-      <section className="border-b border-border/60">
+      <section>
         <div className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:px-6 lg:px-8 lg:pt-16">
           <Badge
             variant="outline"
@@ -31,6 +32,8 @@ export function MetodoPage() {
           </p>
         </div>
       </section>
+
+      <RoofDivider className="text-primary/30" />
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <ol className="flex flex-col">

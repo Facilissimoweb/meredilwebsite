@@ -1,5 +1,6 @@
 import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react"
 import { cn } from "cn"
+import { RoofDivider, TileGrid } from "~/components/brand"
 import { Logo } from "~/components/logo"
 import { buttonVariants } from "~/components/ui/button"
 import { Link } from "~/lib/router"
@@ -7,7 +8,8 @@ import { nav, site } from "~/lib/site"
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-border/80 bg-secondary/40 md:mt-20">
+    <footer className="mt-16 bg-secondary/40 md:mt-20">
+      <RoofDivider className="text-primary/25" />
       {/* CTA */}
       <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-xl bg-primary px-5 py-6 text-primary-foreground shadow-xl shadow-primary/20 sm:px-8">
@@ -15,6 +17,8 @@ export function SiteFooter() {
             aria-hidden="true"
             className="pointer-events-none absolute -top-16 -right-12 size-48 rounded-full bg-primary-foreground/10 blur-3xl"
           />
+          <TileGrid className="text-primary-foreground/10" />
+          <RoofDivider className="relative -mt-1 mb-2 text-primary-foreground/30" />
           <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-lg">
               <p className="text-xs font-semibold tracking-[0.14em] text-primary-foreground/70 uppercase">
@@ -154,8 +158,8 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-border/80 bg-background/40">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-1 px-4 py-5 text-center text-xs text-muted-foreground sm:flex-row sm:justify-between sm:px-6 sm:text-left lg:px-8">
+      <div className="bg-brand-ink">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-1 px-4 py-5 text-center text-xs text-brand-ink-foreground/70 sm:flex-row sm:justify-between sm:px-6 sm:text-left lg:px-8">
           <span>
             © {new Date().getFullYear()} {site.name}. Tutti i diritti riservati.
           </span>
