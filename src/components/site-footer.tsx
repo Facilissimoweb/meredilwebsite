@@ -8,11 +8,11 @@ import { nav, site } from "~/lib/site"
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 bg-secondary/40 md:mt-20">
+    <footer className="mt-16 bg-brand-ink md:mt-20">
       <RoofDivider className="text-primary/25" />
       {/* CTA */}
       <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-xl bg-brand-ink px-5 py-6 text-brand-ink-foreground shadow-xl shadow-brand-ink/25 sm:px-8">
+        <div className="relative overflow-hidden rounded-3xl bg-brand-ink px-5 py-6 text-brand-ink-foreground shadow-xl shadow-brand-ink/25 sm:px-8">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-16 -right-12 size-48 rounded-full bg-brand-ink-foreground/10 blur-3xl"
@@ -57,14 +57,27 @@ export function SiteFooter() {
               </a>
             </div>
           </div>
+          <p className="relative mt-4 text-xs text-brand-ink-foreground/60">
+            inoltre sito ideato creato e gestito da{" "}
+            <a
+              href="https://mtrdesign.me"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-4 hover:text-brand-ink-foreground hover:underline"
+            >
+              mtrdesign.me
+            </a>
+          </p>
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 pt-8 pb-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 pt-8 pb-10 text-brand-ink-foreground sm:px-6 lg:px-8">
         {/* Brand */}
-        <div className="flex flex-col gap-3 border-b border-border/70 pb-6 sm:flex-row sm:items-center sm:justify-between">
-          <Logo variant="full" />
-          <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+        <div className="flex flex-col gap-3 border-b border-brand-ink-foreground/15 pb-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="rounded-xl bg-brand-ink-foreground/10 p-2">
+            <Logo variant="full" />
+          </div>
+          <p className="flex items-center gap-1.5 text-sm text-brand-ink-foreground/70">
             <MapPin aria-hidden="true" className="size-4" />
             Impresa edile · {site.area}
           </p>
@@ -79,7 +92,7 @@ export function SiteFooter() {
             <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
               <a
                 href={site.phoneHref}
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+                className="flex items-center gap-2 text-sm text-brand-ink-foreground/70 hover:text-brand-ink-foreground"
               >
                 <Phone aria-hidden="true" className="size-4 shrink-0" />
                 {site.phoneLabel}
@@ -88,7 +101,7 @@ export function SiteFooter() {
                 href={site.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+                className="flex items-center gap-2 text-sm text-brand-ink-foreground/70 hover:text-brand-ink-foreground"
               >
                 <MessageCircle aria-hidden="true" className="size-4 shrink-0" />
                 WhatsApp {site.whatsappLabel}
@@ -97,14 +110,14 @@ export function SiteFooter() {
                 href={site.whatsappAltHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+                className="flex items-center gap-2 text-sm text-brand-ink-foreground/70 hover:text-brand-ink-foreground"
               >
                 <MessageCircle aria-hidden="true" className="size-4 shrink-0" />
                 WhatsApp {site.whatsappAltLabel}
               </a>
               <a
                 href={site.emailHref}
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+                className="flex items-center gap-2 text-sm text-brand-ink-foreground/70 hover:text-brand-ink-foreground"
               >
                 <Mail aria-hidden="true" className="size-4 shrink-0" />
                 {site.email}
@@ -122,14 +135,14 @@ export function SiteFooter() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-sm text-muted-foreground hover:text-foreground"
+                  className="text-sm text-brand-ink-foreground/70 hover:text-brand-ink-foreground"
                 >
                   {item.label}
                 </Link>
               ))}
               <Link
                 href="/eccellenza-certificata"
-                className="text-sm text-muted-foreground hover:text-foreground"
+                className="text-sm text-brand-ink-foreground/70 hover:text-brand-ink-foreground"
               >
                 Eccellenza Certificata e Responsabilità
               </Link>
@@ -143,16 +156,20 @@ export function SiteFooter() {
             </h2>
             <dl className="flex flex-col gap-3">
               <div>
-                <dt className="text-xs tracking-wide text-muted-foreground uppercase">
+                <dt className="text-xs tracking-wide text-brand-ink-foreground/60 uppercase">
                   Attività
                 </dt>
-                <dd className="text-sm font-medium">Impresa edile</dd>
+                <dd className="text-sm font-medium text-brand-ink-foreground">
+                  Impresa edile
+                </dd>
               </div>
               <div>
-                <dt className="text-xs tracking-wide text-muted-foreground uppercase">
+                <dt className="text-xs tracking-wide text-brand-ink-foreground/60 uppercase">
                   Sede
                 </dt>
-                <dd className="text-sm font-medium">{site.area}</dd>
+                <dd className="text-sm font-medium text-brand-ink-foreground">
+                  {site.area}
+                </dd>
               </div>
             </dl>
           </div>
