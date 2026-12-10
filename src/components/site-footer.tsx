@@ -12,24 +12,24 @@ export function SiteFooter() {
       <RoofDivider className="text-primary/25" />
       {/* CTA */}
       <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-xl bg-primary px-5 py-6 text-primary-foreground shadow-xl shadow-primary/20 sm:px-8">
+        <div className="relative overflow-hidden rounded-xl bg-brand-ink px-5 py-6 text-brand-ink-foreground shadow-xl shadow-brand-ink/25 sm:px-8">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-16 -right-12 size-48 rounded-full bg-primary-foreground/10 blur-3xl"
+            className="pointer-events-none absolute -top-16 -right-12 size-48 rounded-full bg-brand-ink-foreground/10 blur-3xl"
           />
-          <TileGrid className="text-primary-foreground/10" />
-          <RoofDivider className="relative -mt-1 mb-2 text-primary-foreground/30" />
+          <TileGrid className="text-brand-ink-foreground/10" />
+          <RoofDivider className="relative -mt-1 mb-2 text-brand-ink-foreground/25" />
           <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-lg">
-              <p className="text-xs font-semibold tracking-[0.14em] text-primary-foreground/70 uppercase">
+              <p className="text-xs font-semibold tracking-[0.14em] text-brand-ink-foreground/70 uppercase">
                 Preventivo gratuito
               </p>
               <h2 className="mt-1 text-lg font-semibold tracking-tight text-balance sm:text-xl">
                 Parliamo del tuo prossimo cantiere.
               </h2>
-              <p className="mt-1 text-sm text-primary-foreground/80">
+              <p className="mt-1 text-sm text-brand-ink-foreground/80">
                 Sopralluogo e preventivo scritto.{" "}
-                <strong className="font-semibold text-primary-foreground">
+                <strong className="font-semibold text-brand-ink-foreground">
                   Nessun impegno.
                 </strong>
               </p>
@@ -49,7 +49,7 @@ export function SiteFooter() {
                 href={site.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-primary-foreground/30 px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-brand-ink-foreground/30 px-4 text-sm font-medium text-brand-ink-foreground transition-colors hover:bg-brand-ink-foreground/10"
               >
                 <MessageCircle aria-hidden="true" className="size-4" />
                 WhatsApp
