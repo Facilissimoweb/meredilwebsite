@@ -12,14 +12,16 @@ const meta = JSON.parse(
   await readFile(join(root, "src/lib/page-meta.json"), "utf8")
 )
 
-// Dominio del sito: SITE_URL, poi i valori che Vercel mette nel build.
-const siteUrl = (
-  process.env.SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "") ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "")
-).replace(/\/$/, "")
+// Dominio pubblico del sito. È fisso: og:image e og:url devono essere
+// assoluti anche quando il build non gira su Vercel. SITE_URL serve solo
+// per provare un altro dominio (per esempio in locale).
+const siteUrl = (process.env.SITE_URL || "https://meredil.com").replace(
+  /\/$/,
+  ""
+)
+
+// Immagine di anteprima: 1200x630, JPG, il logo su fondo scuro.
+const ogImage = `${siteUrl}/images/og-meredil.jpg`
 
 const escapeHtml = (value) =>
   value
@@ -41,7 +43,6 @@ function setMeta(html, attribute, key, content) {
 function renderHtml(template, path) {
   const page = meta[path] ?? meta["*"]
   const url = `${siteUrl}${path === "/" ? "/" : path}`
-  const image = `${siteUrl}/images/logo-meredil.png`
 
   let html = template
   html = html.replace(
@@ -52,7 +53,11 @@ function renderHtml(template, path) {
   html = setMeta(html, "property", "og:title", page.title)
   html = setMeta(html, "property", "og:description", page.description)
   html = setMeta(html, "property", "og:url", url)
-  html = setMeta(html, "property", "og:image", image)
+  html = setMeta(html, "property", "og:image", ogImage)
+  html = setMeta(html, "property", "og:image:type", "image/jpeg")
+  html = setMeta(html, "property", "og:image:width", "1200")
+  html = setMeta(html, "property", "og:image:height", "630")
+  html = setMeta(html, "name", "twitter:image", ogImage)
   html = setMeta(html, "name", "twitter:title", page.title)
   html = setMeta(html, "name", "twitter:description", page.description)
   return html
