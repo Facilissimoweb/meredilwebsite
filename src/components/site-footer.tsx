@@ -135,7 +135,7 @@ export function SiteFooter() {
               Passa il link a chi cerca un'impresa edile.
             </p>
           </div>
-          <ShareButtons title={`${site.name} · ${site.tagline}`} />
+          <ShareButtons />
         </div>
 
         {/* CTA */}

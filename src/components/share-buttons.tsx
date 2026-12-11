@@ -1,5 +1,6 @@
 import { Mail } from "lucide-react"
 import { cn } from "cn"
+import { getPageMeta } from "~/lib/page-meta"
 import { useRoute } from "~/lib/router"
 
 /** Marchi originali dei social, da Simple Icons (24x24). */
@@ -32,15 +33,10 @@ function BrandIcon({
   )
 }
 
-export function ShareButtons({
-  title,
-  className,
-}: {
-  title: string
-  className?: string
-}) {
+export function ShareButtons({ className }: { className?: string }) {
   const path = useRoute()
   const pagePath = path === "/" ? "/" : path
+  const title = getPageMeta(path).title
   const href =
     typeof window === "undefined"
       ? pagePath

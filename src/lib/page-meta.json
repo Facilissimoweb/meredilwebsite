@@ -1,0 +1,38 @@
+{
+  "/": {
+    "title": "Meredil · Edilizia, posa, restauro e costruzioni",
+    "description": "Impresa edile per pavimenti, rivestimenti, restauro, risanamento murario e tinteggiature, nuove costruzioni. Sopralluogo e preventivo gratuito."
+  },
+  "/servizi": {
+    "title": "Servizi · Meredil",
+    "description": "Pavimenti e rivestimenti, restauro di vecchi edifici, risanamento murario, tinteggiature e nuove costruzioni. Scopri come lavora Meredil."
+  },
+  "/lavori": {
+    "title": "Lavori e cantieri · Meredil",
+    "description": "Cantieri realizzati da Meredil: restauro, posa di pavimenti, ristrutturazioni e nuove costruzioni, con foto e dettagli dei lavori."
+  },
+  "/chi-siamo": {
+    "title": "Chi siamo · Meredil",
+    "description": "Chi è Meredil: esperienza diretta nei cantieri delle Marche e un solo referente, dal sopralluogo alla consegna."
+  },
+  "/contatti": {
+    "title": "Contatti e preventivi · Meredil",
+    "description": "Chiama, scrivi su WhatsApp o via email. Sopralluogo e preventivo scritto, senza impegno, a Treia e nelle Marche."
+  },
+  "/eccellenza-certificata": {
+    "title": "Eccellenza Certificata e Responsabilità · Meredil",
+    "description": "Come Meredil rispetta norme, sicurezza e ambiente nei cantieri: D.Lgs. 81/08, D.P.R. 380/01, gestione dei rifiuti e rispetto dei tempi."
+  },
+  "/privacy": {
+    "title": "Privacy e cookie policy · Meredil",
+    "description": "Come Meredil tratta i dati personali e usa i cookie del sito, con i riferimenti normativi e i diritti degli utenti."
+  },
+  "/proposta": {
+    "title": "Proposta di vendita — sito web Meredil",
+    "description": "Proposta del sito web Meredil: struttura, pagine e obiettivi del progetto. Documento in bozza."
+  },
+  "*": {
+    "title": "Pagina non trovata · Meredil",
+    "description": "La pagina che cerchi non esiste. Torna alla home oppure contattaci per un preventivo gratuito."
+  }
+}

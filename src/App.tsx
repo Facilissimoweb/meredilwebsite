@@ -1,8 +1,10 @@
+import { useEffect } from "react"
 import { ChatWidget } from "~/components/chat-widget"
 import { CookieBanner } from "~/components/cookie-banner"
 import { MobileCtaBar } from "~/components/mobile-cta-bar"
 import { SiteFooter } from "~/components/site-footer"
 import { SiteHeader } from "~/components/site-header"
+import { applyPageMeta } from "~/lib/page-meta"
 import { useRoute } from "~/lib/router"
 import { ComingSoonPage } from "~/pages/coming-soon"
 import { HomePage } from "~/pages/home"
@@ -23,6 +25,10 @@ const pageTitles: Record<string, string> = {
 function App() {
   const path = useRoute()
   const title = pageTitles[path]
+
+  useEffect(() => {
+    applyPageMeta(path)
+  }, [path])
 
   return (
     <div className="flex min-h-screen flex-col pb-20 md:pb-0">
