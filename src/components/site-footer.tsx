@@ -10,71 +10,11 @@ export function SiteFooter() {
   return (
     <footer className="mt-16 bg-brand-ink md:mt-20">
       <RoofDivider className="text-primary/25" />
-      {/* CTA */}
-      <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-brand-ink px-5 py-6 text-brand-ink-foreground shadow-xl shadow-brand-ink/25 sm:px-8">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-16 -right-12 size-48 rounded-full bg-brand-ink-foreground/10 blur-3xl"
-          />
-          <TileGrid className="text-brand-ink-foreground/10" />
-          <LogoWatermark className="-bottom-6 right-3 h-24 sm:h-28" />
-          <RoofDivider className="relative -mt-1 mb-2 text-brand-ink-foreground/25" />
-          <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="max-w-lg">
-              <p className="text-xs font-semibold tracking-[0.14em] text-brand-ink-foreground/70 uppercase">
-                Preventivo gratuito
-              </p>
-              <h2 className="mt-1 text-lg font-semibold tracking-tight text-balance sm:text-xl">
-                Parliamo del tuo prossimo cantiere.
-              </h2>
-              <p className="mt-1 text-sm text-brand-ink-foreground/80">
-                Sopralluogo e preventivo scritto.{" "}
-                <strong className="font-semibold text-brand-ink-foreground">
-                  Nessun impegno.
-                </strong>
-              </p>
-            </div>
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <Link
-                href="/contatti"
-                className={cn(
-                  buttonVariants({ variant: "secondary" }),
-                  "h-10 px-4 shadow-sm"
-                )}
-              >
-                Richiedi un preventivo
-                <ArrowRight aria-hidden="true" />
-              </Link>
-              <a
-                href={site.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-brand-ink-foreground/30 px-4 text-sm font-medium text-brand-ink-foreground transition-colors hover:bg-brand-ink-foreground/10"
-              >
-                <MessageCircle aria-hidden="true" className="size-4" />
-                WhatsApp
-              </a>
-            </div>
-          </div>
-          <p className="relative mt-4 text-xs text-brand-ink-foreground/60">
-            inoltre sito ideato creato e gestito da{" "}
-            <a
-              href="https://mtrdesign.me"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline-offset-4 hover:text-brand-ink-foreground hover:underline"
-            >
-              mtrdesign.me
-            </a>
-          </p>
-        </div>
-      </div>
 
       <div className="mx-auto max-w-6xl px-4 pt-8 pb-10 text-brand-ink-foreground sm:px-6 lg:px-8">
         {/* Brand */}
         <div className="flex flex-col gap-3 border-b border-brand-ink-foreground/15 pb-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="rounded-xl bg-brand-ink-foreground/10 p-2">
+          <div className="w-fit rounded-2xl bg-white p-3 shadow-sm">
             <Logo variant="full" />
           </div>
           <p className="flex items-center gap-1.5 text-sm text-brand-ink-foreground/70">
@@ -181,6 +121,67 @@ export function SiteFooter() {
                 </dd>
               </div>
             </dl>
+          </div>
+        </div>
+
+        {/* CTA */}
+        <div className="mt-10">
+          <div className="relative overflow-hidden rounded-3xl bg-primary px-5 py-6 text-primary-foreground shadow-xl shadow-brand-ink/30 sm:px-8">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-16 -right-12 size-48 rounded-full bg-primary-foreground/15 blur-3xl"
+            />
+            <TileGrid className="text-primary-foreground/10" />
+            <LogoWatermark className="-bottom-6 right-3 h-24 sm:h-28" />
+            <RoofDivider className="relative -mt-1 mb-2 text-primary-foreground/30" />
+            <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-lg">
+                <p className="text-xs font-semibold tracking-[0.14em] text-primary-foreground/80 uppercase">
+                  Preventivo gratuito
+                </p>
+                <h2 className="mt-1 text-lg font-semibold tracking-tight text-balance sm:text-xl">
+                  Parliamo del tuo prossimo cantiere.
+                </h2>
+                <p className="mt-1 text-sm text-primary-foreground/90">
+                  Sopralluogo e preventivo scritto.{" "}
+                  <strong className="font-semibold text-primary-foreground">
+                    Nessun impegno.
+                  </strong>
+                </p>
+              </div>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <Link
+                  href="/contatti"
+                  className={cn(
+                    buttonVariants({ variant: "secondary" }),
+                    "h-10 px-4 shadow-sm"
+                  )}
+                >
+                  Richiedi un preventivo
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+                <a
+                  href={site.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-primary-foreground/40 px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/15"
+                >
+                  <MessageCircle aria-hidden="true" className="size-4" />
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+            <p className="relative mt-4 text-xs text-primary-foreground/70">
+              inoltre sito ideato creato e gestito da{" "}
+              <a
+                href="https://mtrdesign.me"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-offset-4 hover:text-primary-foreground hover:underline"
+              >
+                mtrdesign.me
+              </a>
+            </p>
           </div>
         </div>
       </div>
