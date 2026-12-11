@@ -3,11 +3,13 @@ import {
   Check,
   Clock,
   CreditCard,
+  Euro,
   Globe,
   Mail,
   Rocket,
   Search,
   Sparkles,
+  TrendingUp,
 } from "lucide-react"
 import { cn } from "cn"
 import { Badge } from "~/components/ui/badge"
@@ -16,7 +18,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import { Link } from "~/lib/router"
 import { site } from "~/lib/site"
 
-const updated = "10 dicembre 2026"
+const updated = "11 dicembre 2026"
 
 const siteOverview = [
   "Sito vetrina professionale per l'impresa edile Meredil (Treia, Marche).",
@@ -37,7 +39,7 @@ const scopeIncluded = [
   "Pagina privacy e cookie policy GDPR.",
   "Pubblicazione su dominio definitivo meredil.com.",
   "Casella email info@meredil.com configurata e consegnata.",
-  "Handover completo per la gestione autonoma del sito (vedi sezione dedicata).",
+  "Gestione del sito a mio carico per il primo anno, incluso nel prezzo.",
 ]
 
 const blogScope = [
@@ -61,40 +63,126 @@ const seoAiScope = [
 ]
 
 const timeline = [
-  { phase: "Fase 1 — Consegna sito attuale", detail: "Sito pubblicato su meredil.com, test e messa online.", when: "Settimana 1" },
+  { phase: "Fase 1 — Sito online", detail: "Sito pubblicato su meredil.com, dominio, email, test e messa online.", when: "Settimana 1" },
   { phase: "Fase 2 — Blog", detail: "Integrazione sezione blog, editor e 5 articoli iniziali.", when: "Settimane 2–3" },
   { phase: "Fase 3 — SEO e motori di ricerca", detail: "Ottimizzazione on-page, sitemap, Search Console e Bing.", when: "Settimane 3–4" },
-  { phase: "Fase 4 — Ottimizzazione AI", detail: "Dati strutturati, FAQ, contenuti citabili.", when: "Settimana 4–5" },
-  { phase: "Fase 5 — Handover", detail: "Formazione, documentazione, consegna credenziali.", when: "Settimana 5" },
+  { phase: "Fase 4 — Ottimizzazione AI", detail: "Dati strutturati, FAQ, contenuti citabili.", when: "Settimane 4–5" },
+  { phase: "Fase 5 — Gestione e crescita", detail: "Aggiornamenti, nuovi articoli e nuovi cantieri. Primo anno incluso nel prezzo.", when: "Dal mese 1, in continuo" },
 ]
 
-const priceRows = [
-  { item: "Sito web vetrina (già realizzato)", amount: "1.600 €" },
-  { item: "Sezione Blog (integrazione + 5 articoli)", amount: "600 €" },
-  { item: "SEO e motori di ricerca (Google, Bing, altri)", amount: "500 €" },
-  { item: "Ottimizzazione per AI (AI Overviews, ChatGPT, Perplexity)", amount: "300 €" },
-  { item: "Dominio meredil.com + casella info@meredil.com (configurazione)", amount: "150 €" },
-  { item: "Handover e formazione gestione autonoma (1 sessione + guida)", amount: "250 €" },
+type PriceRow = {
+  item: string
+  note?: string
+  previous: string
+  current: string
+  status?: string
+}
+
+const priceRows: PriceRow[] = [
+  {
+    item: "Sito web vetrina (già realizzato)",
+    note: "Struttura a menù composta da 5 pagine principali (Home, Chi siamo, Servizi, Lavori, Contatti) + sezione Blog.",
+    previous: "1.600 €",
+    current: "700 €",
+    status: "Tariffa amichevole concordata",
+  },
+  {
+    item: "Sezione Blog (integrazione + 5 articoli)",
+    previous: "600 €",
+    current: "Incluso",
+  },
+  {
+    item: "SEO e motori di ricerca (Google, Bing, altri)",
+    previous: "500 €",
+    current: "Incluso",
+  },
+  {
+    item: "Ottimizzazione per AI (AI Overviews, ChatGPT, Perplexity)",
+    previous: "300 €",
+    current: "Incluso",
+  },
+  {
+    item: "Dominio meredil.com + casella info@meredil.com (configurazione)",
+    note: "A carico del cliente (incluse tutte le configurazioni tecniche).",
+    previous: "150 €",
+    current: "50 €",
+  },
+  {
+    item: "Handover e formazione gestione autonoma (1 sessione + guida)",
+    previous: "250 €",
+    current: "Incluso",
+    status: "Primo anno incluso — gestione diretta a mio carico tramite abbonamento",
+  },
 ]
 
 const paymentPlan = [
-  "40% all'ordine (avvio lavori).",
-  "30% a metà lavori (dopo integrazione blog).",
-  "30% alla consegna finale (sito online e handover completato).",
+  "Totale una tantum di 750 € (700 € sito + 50 € dominio e casella email).",
+  "Modalità e tempi di pagamento da concordare alla conferma.",
   "Pagamento tramite bonifico bancario. IVA esclusa (se applicabile).",
+  "Primo anno di gestione incluso nel prezzo; dal secondo anno abbonamento.",
 ]
 
 const handover = [
-  "Accesso al pannello di gestione (CMS) con credenziali personali.",
-  "Guida scritta passo-passo per aggiornare testi, immagini e articoli.",
-  "1 sessione di formazione (online o in presenza) di circa 90 minuti.",
-  "Documentazione tecnica base (dominio, email, hosting).",
-  "Supporto gratuito per 30 giorni dopo la consegna.",
-  "Dopo i 30 giorni: manutenzione e assistenza su richiesta (preventivo a parte).",
+  "Primo anno di gestione incluso nel prezzo: nessun costo aggiuntivo.",
+  "Aggiornamenti di testi, immagini e articoli a mio carico.",
+  "Aggiornamenti tecnici, backup e sicurezza a mio carico.",
+  "Pubblicazione dei nuovi cantieri e degli articoli del blog a mio carico.",
+  "Il cliente invia solo il materiale: foto, testi e richieste.",
+  "Dal secondo anno: abbonamento per la gestione e la crescita continua.",
+]
+
+const growthPlan = [
+  {
+    period: "Mese 1",
+    work: "Sito online (5 pagine + blog), SEO tecnico, sitemap, Search Console e Bing.",
+    goal: "Il sito è visibile e viene indicizzato.",
+  },
+  {
+    period: "Mesi 2–3",
+    work: "4–8 articoli sul blog, ottimizzazione delle pagine servizio, foto dei nuovi cantieri.",
+    goal: "Prime comparse su Google e prime visite.",
+  },
+  {
+    period: "Mesi 4–6",
+    work: "Contenuti locali (Treia, Macerata, Marche), FAQ, schede servizio, invito alle recensioni.",
+    goal: "Prime richieste di preventivo dal sito.",
+  },
+  {
+    period: "Mesi 7–12",
+    work: "Aggiornamenti continui, nuovi lavori pubblicati, articoli ogni mese.",
+    goal: "1–3 richieste al mese (stima).",
+  },
+  {
+    period: "Dal secondo anno",
+    work: "Abbonamento: gestione tecnica, aggiornamenti e crescita continua.",
+    goal: "Più pagine posizionate e contatti costanti.",
+  },
+]
+
+const roiRows = [
+  {
+    scenario: "Intervento piccolo (bagno, pavimenti)",
+    value: "8.000 €",
+    margin: "1.200 €",
+    jobs: "1 lavoro",
+  },
+  {
+    scenario: "Ristrutturazione di un appartamento",
+    value: "35.000 €",
+    margin: "5.250 €",
+    jobs: "1 lavoro",
+  },
+  {
+    scenario: "Restauro o nuova costruzione",
+    value: "90.000 €",
+    margin: "13.500 €",
+    jobs: "1 lavoro",
+  },
 ]
 
 export function PropostaPage() {
-  const total = "3.400 €"
+  const totalPrevious = "3.400 €"
+  const total = "750 €"
 
   return (
     <>
@@ -132,8 +220,8 @@ export function PropostaPage() {
           <span>Fornitore: Meredil (impresa edile)</span>
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
-          Questa è una bozza di proposta: prezzi e condizioni sono indicativi e
-          possono essere adattati su richiesta.
+          Proposta aggiornata con i valori concordati. La tabella dei prezzi
+          mostra i valori della bozza iniziale e i valori attuali.
         </p>
       </section>
 
@@ -208,12 +296,13 @@ export function PropostaPage() {
         <div className="flex items-center gap-2">
           <Search aria-hidden="true" className="size-5 text-primary" />
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            SEO, motori di ricerca e AI (fase successiva)
+            SEO, motori di ricerca e AI (incluso)
           </h2>
         </div>
         <p className="mt-2 text-muted-foreground">
-          Implementazione futura per comparire su Google, Bing e gli altri
-          principali motori di ricerca, e per essere citati dalle AI.
+          Incluso nel prezzo: il sito nasce già ottimizzato per Google, Bing e
+          gli altri motori di ricerca, e per essere citato dalle AI. Non è una
+          fase separata da pagare a parte.
         </p>
         <ul className="mt-5 flex flex-col gap-2.5">
           {seoAiScope.map((item) => (
@@ -238,8 +327,9 @@ export function PropostaPage() {
             </h2>
           </div>
           <p className="mt-2 text-muted-foreground">
-            Consegna prevista entro 5 settimane dal via, salvo accordi
-            diversi.
+            Blog, SEO e ottimizzazione AI sono inclusi: le prime quattro fasi
+            sono previste entro 5 settimane dal via, salvo accordi diversi. La
+            gestione continua parte dal primo mese.
           </p>
           <div className="mt-5 overflow-x-auto rounded-lg border border-border">
             <table className="w-full text-left text-sm">
@@ -273,34 +363,63 @@ export function PropostaPage() {
         <div className="flex items-center gap-2">
           <Rocket aria-hidden="true" className="size-5 text-primary" />
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Prezzo (bozza)
+            Prezzo
           </h2>
         </div>
         <p className="mt-2 text-muted-foreground">
-          Bozza di prezzo indicativa. Include tutto quanto descritto sopra,
-          compresa l'implementazione del blog.
+          Confronto tra i valori della bozza iniziale e i valori aggiornati.
+          Include tutto quanto descritto sopra: blog, SEO, ottimizzazione AI e
+          formazione.
         </p>
         <div className="mt-5 overflow-x-auto rounded-lg border border-border">
           <table className="w-full text-left text-sm">
             <thead className="bg-secondary/60 text-xs tracking-wide uppercase">
               <tr>
                 <th className="px-3 py-2 font-semibold">Voce</th>
-                <th className="px-3 py-2 font-semibold text-right">Importo</th>
+                <th className="px-3 py-2 font-semibold text-right">
+                  Valore bozza
+                </th>
+                <th className="px-3 py-2 font-semibold">
+                  Stato / Aggiornamento
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
               {priceRows.map((row) => (
-                <tr key={row.item}>
-                  <td className="px-3 py-2">{row.item}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">
-                    {row.amount}
+                <tr key={row.item} className="align-top">
+                  <td className="px-3 py-2">
+                    <span className="font-medium">{row.item}</span>
+                    {row.note ? (
+                      <span className="mt-1 block text-xs text-muted-foreground">
+                        {row.note}
+                      </span>
+                    ) : null}
+                  </td>
+                  <td className="px-3 py-2 text-right text-muted-foreground tabular-nums line-through">
+                    {row.previous}
+                  </td>
+                  <td className="px-3 py-2">
+                    <span className="font-semibold tabular-nums">
+                      {row.current}
+                    </span>
+                    {row.status ? (
+                      <span className="mt-1 block text-xs text-muted-foreground">
+                        {row.status}
+                      </span>
+                    ) : null}
                   </td>
                 </tr>
               ))}
-              <tr className="bg-secondary/40">
-                <td className="px-3 py-2 font-semibold">Totale (bozza)</td>
-                <td className="px-3 py-2 text-right font-semibold tabular-nums">
-                  {total}
+              <tr className="bg-secondary/40 align-top">
+                <td className="px-3 py-2 font-semibold">Totale</td>
+                <td className="px-3 py-2 text-right text-muted-foreground tabular-nums line-through">
+                  {totalPrevious}
+                </td>
+                <td className="px-3 py-2">
+                  <span className="font-semibold tabular-nums">{total}</span>
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    700 € sito + 50 € dominio e casella email
+                  </span>
                 </td>
               </tr>
             </tbody>
@@ -313,13 +432,160 @@ export function PropostaPage() {
         </p>
       </section>
 
+      {/* Gestione e crescita */}
+      <section className="border-y border-border/60 bg-secondary/30">
+        <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2">
+            <Rocket aria-hidden="true" className="size-5 text-primary" />
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              Gestione e crescita del sito
+            </h2>
+          </div>
+          <p className="mt-2 text-muted-foreground">
+            Il sito lo gestisco io. Il cliente non deve aggiornare nulla in
+            autonomia: testi, immagini, articoli, aggiornamenti tecnici e
+            sicurezza sono a mio carico. Il primo anno è incluso nel prezzo, dal
+            secondo anno si passa all'abbonamento.
+          </p>
+          <ul className="mt-5 flex flex-col gap-2.5 text-sm">
+            <li className="flex items-start gap-2.5">
+              <Check
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-primary"
+              />
+              Gestione diretta: mantengo io la gestione tecnica, gli
+              aggiornamenti e la crescita continua del sito.
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Check
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-primary"
+              />
+              Primo anno incluso nel totale di 750 €: nessun costo in più.
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Check
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-primary"
+              />
+              Dal secondo anno l'abbonamento copre gestione, aggiornamenti e
+              crescita.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      {/* Crescita prevista */}
+      <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-2">
+          <TrendingUp aria-hidden="true" className="size-5 text-primary" />
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            Come può crescere il sito (stima)
+          </h2>
+        </div>
+        <p className="mt-2 text-muted-foreground">
+          Piano di lavoro del primo anno, basato su quanto proposto. Sono
+          obiettivi stimati, non garantiti: dipendono da concorrenza, contenuti e
+          tempo.
+        </p>
+        <div className="mt-5 overflow-x-auto rounded-lg border border-border">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-secondary/60 text-xs tracking-wide uppercase">
+              <tr>
+                <th className="px-3 py-2 font-semibold">Periodo</th>
+                <th className="px-3 py-2 font-semibold">Cosa faccio io</th>
+                <th className="px-3 py-2 font-semibold">Obiettivo (stima)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {growthPlan.map((row) => (
+                <tr key={row.period} className="align-top">
+                  <td className="px-3 py-2 font-medium">{row.period}</td>
+                  <td className="px-3 py-2 text-muted-foreground">
+                    {row.work}
+                  </td>
+                  <td className="px-3 py-2 text-muted-foreground">
+                    {row.goal}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Rientro della spesa */}
+      <section className="border-y border-border/60 bg-secondary/30">
+        <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2">
+            <Euro aria-hidden="true" className="size-5 text-primary" />
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              Quando rientra la spesa (stima)
+            </h2>
+          </div>
+          <p className="mt-2 text-muted-foreground">
+            Costo una tantum: 750 €, gestione del primo anno compresa. Con un
+            margine stimato del 15% su un lavoro, un solo cantiere ottenuto dal
+            sito copre tutta la spesa.
+          </p>
+          <div className="mt-5 overflow-x-auto rounded-lg border border-border">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-secondary/60 text-xs tracking-wide uppercase">
+                <tr>
+                  <th className="px-3 py-2 font-semibold">Tipo di lavoro</th>
+                  <th className="px-3 py-2 font-semibold text-right">
+                    Valore cantiere
+                  </th>
+                  <th className="px-3 py-2 font-semibold text-right">
+                    Margine al 15%
+                  </th>
+                  <th className="px-3 py-2 font-semibold text-right">
+                    Per rientrare dei 750 €
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {roiRows.map((row) => (
+                  <tr key={row.scenario} className="align-top">
+                    <td className="px-3 py-2">{row.scenario}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">
+                      {row.value}
+                    </td>
+                    <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">
+                      {row.margin}
+                    </td>
+                    <td className="px-3 py-2 text-right font-semibold tabular-nums">
+                      {row.jobs}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <ul className="mt-5 flex flex-col gap-2.5 text-sm text-muted-foreground">
+            <li className="list-disc pl-5">
+              Con un solo cantiere il costo è già coperto. Il tempo dipende da
+              quando arriva il primo contatto: stima tra il 3° e il 9° mese.
+            </li>
+            <li className="list-disc pl-5">
+              I valori dei cantieri sono esempi tipici del settore, non preventivi
+              del cliente. Il margine del 15% è un'ipotesi di calcolo.
+            </li>
+            <li className="list-disc pl-5">
+              I risultati non sono garantiti: dipendono da concorrenza, contenuti
+              e tempo.
+            </li>
+          </ul>
+        </div>
+      </section>
+
       {/* Dilazione pagamento */}
       <section className="border-y border-border/60 bg-secondary/30">
         <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2">
             <CreditCard aria-hidden="true" className="size-5 text-primary" />
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Dilazione del pagamento
+              Pagamento
             </h2>
           </div>
           <ul className="mt-5 flex flex-col gap-2.5">
@@ -374,11 +640,11 @@ export function PropostaPage() {
       <section className="border-y border-border/60 bg-secondary/30">
         <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Gestione del sito da parte del cliente
+            Chi gestisce il sito
           </h2>
           <p className="mt-2 text-muted-foreground">
-            Il cliente gestirà il sito in autonomia: il prezzo include tutto il
-            necessario per farlo senza dipendere da terzi.
+            Il cliente non deve gestire il sito in autonomia. La gestione è tutta
+            a mio carico e il primo anno è compreso nel prezzo.
           </p>
           <ul className="mt-5 flex flex-col gap-2.5">
             {handover.map((item) => (
