@@ -305,7 +305,7 @@ export function HomePage() {
                 </CardHeader>
                 <CardContent className="flex flex-1 flex-col justify-end gap-3">
                   <Link
-                    href="/servizi"
+                    href={`/servizi#${service.slug}`}
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                   >
                     Dettagli del servizio

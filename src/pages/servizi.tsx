@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 import { ArrowRight, Check, Phone } from "lucide-react"
 import { cn } from "cn"
 import { RoofDivider } from "~/components/brand"
@@ -13,6 +14,27 @@ import { Link } from "~/lib/router"
 import { services, site, steps } from "~/lib/site"
 
 export function ServiziPage() {
+  const [area, setArea] = useState(() => {
+    const hash = window.location.hash.replace(/^#/, "")
+    return services.some((service) => service.slug === hash)
+      ? hash
+      : services[0].slug
+  })
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const hash = window.location.hash.replace(/^#/, "")
+      if (services.some((service) => service.slug === hash)) setArea(hash)
+    }
+    window.addEventListener("hashchange", onHashChange)
+    return () => window.removeEventListener("hashchange", onHashChange)
+  }, [])
+
+  function selectArea(slug: string) {
+    setArea(slug)
+    window.history.replaceState({}, "", `#${slug}`)
+  }
+
   return (
     <>
       <section>
@@ -36,7 +58,7 @@ export function ServiziPage() {
       <RoofDivider className="text-primary/30" />
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <Tabs defaultValue={services[0].slug}>
+        <Tabs value={area} onValueChange={selectArea}>
           <TabsList
             aria-label="Aree di lavoro"
             className="grid h-auto w-full grid-cols-2 items-stretch gap-1 p-1 group-data-horizontal/tabs:h-auto sm:flex sm:h-8 sm:w-fit sm:group-data-horizontal/tabs:h-8"
