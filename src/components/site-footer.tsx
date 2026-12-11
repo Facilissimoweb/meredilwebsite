@@ -2,6 +2,7 @@ import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react"
 import { cn } from "cn"
 import { LogoWatermark, RoofDivider, TileGrid } from "~/components/brand"
 import { Logo } from "~/components/logo"
+import { ShareButtons } from "~/components/share-buttons"
 import { buttonVariants } from "~/components/ui/button"
 import { Link } from "~/lib/router"
 import { nav, site } from "~/lib/site"
@@ -122,6 +123,19 @@ export function SiteFooter() {
               </div>
             </dl>
           </div>
+        </div>
+
+        {/* Condividi */}
+        <div className="mt-8 flex flex-col gap-4 border-t border-brand-ink-foreground/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+              Condividi questa pagina
+            </h2>
+            <p className="mt-1 text-sm text-brand-ink-foreground/70">
+              Passa il link a chi cerca un'impresa edile.
+            </p>
+          </div>
+          <ShareButtons title={`${site.name} · ${site.tagline}`} />
         </div>
 
         {/* CTA */}
