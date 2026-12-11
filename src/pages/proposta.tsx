@@ -6,6 +6,7 @@ import {
   Euro,
   Globe,
   Mail,
+  MessageCircle,
   Rocket,
   Search,
   Sparkles,
@@ -36,6 +37,7 @@ const scopeIncluded = [
   "Responsive per smartphone, tablet e desktop.",
   "Ottimizzazione tecnica di base (velocità, immagini, metadati).",
   "Integrazione contatti, WhatsApp e richiesta preventivo.",
+  "Chat conversazionale con assistente AI, aggiornata di fase in fase.",
   "Pagina privacy e cookie policy GDPR.",
   "Pubblicazione su dominio definitivo meredil.com.",
   "Casella email info@meredil.com configurata e consegnata.",
@@ -60,6 +62,16 @@ const seoAiScope = [
   "Ottimizzazione per i principali motori di ricerca (Google, Bing e altri).",
   "Ottimizzazione per l'AI: contenuti chiari e citabili, dati strutturati, FAQ, per comparire nelle risposte di Google AI Overviews, ChatGPT, Perplexity e simili.",
   "Nota: il posizionamento organico dipende da contenuti, concorrenza e tempo; i risultati non sono garantiti.",
+]
+
+const chatScope = [
+  "Valore della realizzazione: 600 € (finestra di chat, funzione server, istruzioni e regole di risposta). Incluso nel totale.",
+  "Costo a token per l'uso: circa 1,3 € ogni 1.000 conversazioni. Lo copro io fino a 5.000 conversazioni al mese, circa 6,5 € al mese.",
+  "Se il traffico cresce oltre questa soglia, il budget per l'AI passa al cliente: si paga solo il consumo reale, pochi euro al mese.",
+  "Il budget serve a tenere la chat veloce e sempre attiva quando le richieste aumentano.",
+  "Aggiornamento dell'offerta di vendita di fase in fase: a mio carico nel primo anno.",
+  "La chat non inventa prezzi: spiega cosa influisce sul costo e invita al sopralluogo.",
+  "Se il servizio AI non risponde, la chat lo dice e mostra telefono e WhatsApp.",
 ]
 
 const timeline = [
@@ -100,6 +112,19 @@ const priceRows: PriceRow[] = [
     item: "Ottimizzazione per AI (AI Overviews, ChatGPT, Perplexity)",
     previous: "300 €",
     current: "Incluso",
+  },
+  {
+    item: "Chat conversazionale con assistente AI (già realizzata)",
+    note: "Aggiornata di fase in fase con l'offerta di vendita Meredil.",
+    previous: "600 €",
+    current: "Incluso",
+  },
+  {
+    item: "Costo a token della chat (uso dell'AI)",
+    note: "Circa 1,3 € ogni 1.000 conversazioni. Coperto da me fino a 5.000 conversazioni al mese, circa 6,5 € al mese.",
+    previous: "Incluso senza limite",
+    current: "Incluso fino a 5.000/mese",
+    status: "Oltre quella soglia il budget è a carico del cliente",
   },
   {
     item: "Dominio meredil.com + casella info@meredil.com (configurazione)",
@@ -306,6 +331,35 @@ export function PropostaPage() {
         </p>
         <ul className="mt-5 flex flex-col gap-2.5">
           {seoAiScope.map((item) => (
+            <li key={item} className="flex items-start gap-2.5 text-sm">
+              <Check
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-primary"
+              />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Chat conversazionale */}
+      <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-2">
+          <MessageCircle aria-hidden="true" className="size-5 text-primary" />
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            Chat conversazionale (inclusa)
+          </h2>
+        </div>
+                  <p className="mt-2 text-muted-foreground">
+            Il sito ha un assistente in chat che risponde su servizi, tempi e
+            preventivi. Lo aggiorno io di fase in fase con l'offerta di vendita
+            Meredil: nuovi servizi, nuovi cantieri, nuove regole. La
+            realizzazione e il primo uso sono inclusi nel totale. Se il traffico
+            cresce molto, il budget per l'AI passa al cliente: paga solo il
+            consumo reale.
+          </p>
+        <ul className="mt-5 flex flex-col gap-2.5">
+          {chatScope.map((item) => (
             <li key={item} className="flex items-start gap-2.5 text-sm">
               <Check
                 aria-hidden="true"
@@ -676,6 +730,11 @@ export function PropostaPage() {
           <li className="list-disc pl-5">
             Il posizionamento SEO non è garantito: dipende da contenuti,
             concorrenza e tempo.
+          </li>
+          <li className="list-disc pl-5">
+            Il costo a token della chat è incluso fino a 5.000 conversazioni al
+            mese. Oltre questa soglia il budget è a carico del cliente, al solo
+            costo di consumo.
           </li>
           <li className="list-disc pl-5">
             La proposta è valida 30 giorni dalla data di emissione.
