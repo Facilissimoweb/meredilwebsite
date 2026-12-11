@@ -12,13 +12,12 @@ const meta = JSON.parse(
   await readFile(join(root, "src/lib/page-meta.json"), "utf8")
 )
 
-// Dominio pubblico del sito. È fisso: og:image e og:url devono essere
-// assoluti anche quando il build non gira su Vercel. SITE_URL serve solo
-// per provare un altro dominio (per esempio in locale).
-const siteUrl = (process.env.SITE_URL || "https://meredil.com").replace(
-  /\/$/,
-  ""
-)
+// Indirizzo pubblico del sito, per og:image e og:url assoluti.
+// Finché il sito non è venduto resta su Vercel. Quando il cliente accetta,
+// cambia solo questa riga con il dominio nuovo.
+const siteUrl = (
+  process.env.SITE_URL || "https://meredilwebsite.vercel.app"
+).replace(/\/$/, "")
 
 // Immagine di anteprima: 1200x630, JPG, il logo su fondo scuro.
 const ogImage = `${siteUrl}/images/og-meredil.jpg`
