@@ -3,7 +3,7 @@ export const site = {
   name: "Meredil",
   tagline: "Edilizia, posa, restauro e costruzioni",
   shortPitch:
-    "Pavimenti, rivestimenti, restauro di vecchi edifici e nuove costruzioni. Un solo referente, dal sopralluogo alla consegna.",
+    "Pavimenti, rivestimenti, restauro, risanamento murario e tinteggiature, nuove costruzioni. Un solo referente, dal sopralluogo alla consegna.",
   // Numero unico per le chiamate.
   phoneLabel: "320 660 7333",
   phoneHref: "tel:+393206607333",
@@ -61,6 +61,23 @@ export const services = [
     image: "/images/cantiere-interni.jpg",
     imageAlt:
       "Interno in restauro con intonaco a calce, travi in legno e pavimento in cotto",
+  },
+  {
+    slug: "risanamento-tinteggiatura",
+    title: "Risanamento murario e tinteggiatura",
+    kicker: "Finiture",
+    subtitle: "Murature sane e superfici protette, dentro e fuori.",
+    description:
+      "Prima di tinteggiare, la muratura deve essere sana. Trattiamo lo zoccolo antiumidità su tutto il perimetro dell'abitazione, dentro e fuori, fino a 1,50 m di altezza. Poi rasiamo e carteggiamo le pareti, applichiamo due mani di fondo e due mani di pittura siliconica traspirante e idrorepellente. Completiamo l'opera con i trattamenti protettivi di cornicioni ed Eternit e con le soglie della terrazza, per chiudere ogni punto dove entra l'acqua.",
+    points: [
+      "Zoccolo antiumidità su tutto il perimetro, fino a 1,50 m",
+      "Rasatura, 2 mani di fondo e 2 mani di pittura siliconica",
+      "Trattamento ferri del cornicione e incapsulamento Eternit",
+      "Posa di soglie sul cordolo della terrazza",
+    ],
+    image: "/images/cantiere-facciata.jpg",
+    imageAlt:
+      "Tinteggiatura di una facciata con rullo su intonaco nuovo, ponteggio sul lato e zoccolo alla base della parete",
   },
   {
     slug: "nuove-costruzioni",

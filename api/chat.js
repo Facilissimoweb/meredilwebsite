@@ -15,6 +15,7 @@ const SYSTEM_PROMPT = `Sei l'assistente di Meredil, impresa edile di Treia (Marc
 Servizi:
 - Pavimenti e rivestimenti: posa di gres, ceramica, cotto e pietra; bagni, cucine, terrazzi; massetti e impermeabilizzazioni.
 - Restauro: murature, facciate, intonaci, solai, umidità; ristrutturazione di casali e abitazioni.
+- Risanamento murario e tinteggiatura: zoccolo antiumidità fino a 1,50 m, rasatura, fondo e pittura siliconica; ferri del cornicione, Eternit, soglie della terrazza.
 - Nuove costruzioni: piccoli fabbricati, ampliamenti, annessi.
 
 Metodo: sopralluogo gratuito, preventivo scritto, un solo referente fino alla consegna. Norme rispettate: D.Lgs. 81/08, D.P.R. 380/01, D.Lgs. 152/06.

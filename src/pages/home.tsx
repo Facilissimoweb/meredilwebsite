@@ -6,6 +6,7 @@ import {
   LayoutGrid,
   MapPin,
   MessageCircle,
+  PaintRoller,
   Phone,
 } from "lucide-react"
 import { cn } from "cn"
@@ -28,7 +29,7 @@ import { buttonVariants } from "~/components/ui/button"
 import { Link } from "~/lib/router"
 import { projects, services, site, steps } from "~/lib/site"
 
-const serviceIcons = [LayoutGrid, Landmark, HardHat]
+const serviceIcons = [LayoutGrid, Landmark, PaintRoller, HardHat]
 
 const promises = [
   "Sopralluogo gratuito",
@@ -279,7 +280,7 @@ export function HomePage() {
             Cosa facciamo
           </p>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            Tre aree, un unico modo di lavorare.
+            Quattro aree, un unico modo di lavorare.
           </h2>
           <p className="mt-3 text-muted-foreground">
             Dalla posa di un pavimento al recupero di un casolare.{" "}
@@ -290,7 +291,7 @@ export function HomePage() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service, index) => {
             const Icon = serviceIcons[index]
             return (

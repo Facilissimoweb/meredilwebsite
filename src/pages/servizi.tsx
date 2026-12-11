@@ -24,7 +24,7 @@ export function ServiziPage() {
             Cosa facciamo, nel dettaglio.
           </h1>
           <p className="mt-4 max-w-2xl text-muted-foreground sm:text-lg">
-            Tre aree di lavoro, dai pavimenti alle nuove costruzioni.{" "}
+            Quattro aree di lavoro, dai pavimenti alle nuove costruzioni.{" "}
             <strong className="font-semibold text-foreground">
               Scegli l'area che ti interessa
             </strong>{" "}
@@ -39,7 +39,7 @@ export function ServiziPage() {
         <Tabs defaultValue={services[0].slug}>
           <TabsList
             aria-label="Aree di lavoro"
-            className="grid h-auto w-full grid-cols-3 items-stretch gap-1 p-1 sm:flex sm:h-8 sm:w-fit"
+            className="grid h-auto w-full grid-cols-2 items-stretch gap-1 p-1 group-data-horizontal/tabs:h-auto sm:flex sm:h-8 sm:w-fit sm:group-data-horizontal/tabs:h-8"
           >
             {services.map((service) => (
               <TabsTrigger

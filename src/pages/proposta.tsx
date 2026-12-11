@@ -24,7 +24,7 @@ const updated = "11 dicembre 2026"
 const siteOverview = [
   "Sito vetrina professionale per l'impresa edile Meredil (Treia, Marche).",
   "Pagine: Home, Servizi, Lavori/cantieri, Chi siamo, Contatti, Metodo (Eccellenza certificata), Privacy e cookie policy.",
-  "Tre aree di servizio presentate in dettaglio: Pavimenti e rivestimenti, Restauro vecchi edifici, Nuove costruzioni.",
+  "Quattro aree di servizio presentate in dettaglio: Pavimenti e rivestimenti, Restauro vecchi edifici, Risanamento murario e tinteggiatura, Nuove costruzioni.",
   "Galleria dei cantieri realizzati con foto, categoria, luogo e anno.",
   "Modulo/CTA per richiesta sopralluogo e preventivo; contatti telefono e WhatsApp.",
   "Banner cookie GDPR, privacy policy dedicata, design responsive (mobile e desktop).",
